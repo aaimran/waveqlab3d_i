@@ -1,0 +1,57 @@
+! Input file for Figure 5: Power-Law Q(f) Half-Space Point Source
+&problem_list
+ name = 'withers_anelastic-Qf4.6_ver-k_traditional-6_res-40m_pml-0km', 
+ response = 'frequency-Q-8M',
+ problem = 'default',
+ nblocks = 1,
+ t_final = 6.0d0, 
+ CFL = 0.5d0,
+ coupling = 'locked', 
+ type_of_mesh = 'cartesian',
+ fd_type = 'traditional',
+ order = 6,
+ interpol = F,
+ w_stride = 1, 
+ w_fault = F /
+
+&block_list
+ btp(1)%nqrs = 251, 876, 751,
+ btp(1)%aqrs = 0d0, -10d0, -10d0,
+ btp(1)%bqrs = 10d0, 25d0, 20d0,
+ btp(1)%rho_s_p = 2.7d0, 3.464d0, 6d0,
+ btp(1)%lqrs = 2, 1, 1,
+ btp(1)%rqrs = 1, 1, 1,
+ btp(1)%pml_lqrs = F, T, T,
+ btp(1)%pml_rqrs = T, T, T,
+ btp(1)%npml = 20 /
+
+&anelastic_Qf8_list
+ c       = 14.43418d0   ! c = Q_s0 / V_s = 50 / 3.464
+ gamma   = 0.6d0
+ f_trans = 1.0d0
+ fref    = 1.0d0 /
+
+&moment_list            
+ use_moment_tensor = T,
+ order = 4 /
+
+!---begin:tensor_listU---
+'cosine' 0.2d0 0d0 0d0 0d0 0d0 0d0 0d0 0.01d0 1.8d0 0d0 0d0 0
+!---end:tensor_listU---
+
+&mms_list
+ use_mms = F /
+
+&output_list
+ output_exact_moment = F,
+ output_seismograms = T,
+ output_fault_topo = F, 
+ output_fields_block1 = F,
+ stride_fields = 1,
+ station_xyz_index = T,
+ station_list = 'infile',
+ station_file_directory = 'output_fig5' /
+
+!---begin:station_listU---
+ 0d0 12d0 9d0
+!---end:station_listU---
